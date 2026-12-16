@@ -1,0 +1,21 @@
+# Local environment and secrets
+**/.env
+**/.env.*
+!**/.env.example
+
+# Python virtual environments and generated files
+**/.venv/
+**/venv/
+**/__pycache__/
+*.py[cod]
+**/.pytest_cache/
+
+# Node dependencies and build output
+**/node_modules/
+**/dist/
+**/build/
+**/coverage/
+
+# Empty local artifacts
+/backend@0.0.1
+/nest
