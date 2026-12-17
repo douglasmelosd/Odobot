@@ -1,4 +1,4 @@
-import { MinLength, IsNotEmpty, IsEmail, IsString, IsEnum, IsOptional, MaxLength } from 'class-validator';
+import { MinLength, IsNotEmpty, IsEmail, IsString, IsEnum, MaxLength } from 'class-validator';
 import { Sexo } from '../../pacientes/enums/sexo.enum';
 
 export class CreateDentistaDto {
@@ -8,9 +8,9 @@ export class CreateDentistaDto {
     @IsNotEmpty({ message: 'O campo nome não deve permanecer vazio.' })
     nome!: string;
 
-    @IsOptional()
-    @IsEnum(Sexo)
-    sexo?: Sexo;
+    @IsNotEmpty({ message: 'Selecione uma opção para o sexo.' })
+    @IsEnum(Sexo, { message: 'Selecione uma opção válida para o sexo.' })
+    sexo!: Sexo;
 
     @IsString({ message: 'Apesar de números, o campo cro deve ser uma string.' })
     @MaxLength(20, { message: 'O campo cro deve ter no máximo 20 caracteres.' })

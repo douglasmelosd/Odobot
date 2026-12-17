@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import axios from 'axios'
 import { useNavigate } from 'react-router-dom';
+import api from './api';
 
 export default function Login() {
 
@@ -15,7 +15,7 @@ export default function Login() {
         e.preventDefault();
 
         try {
-            const response = await axios.post<{accessToken: string; user: { id: number, nome: string, email: string };}>("http://localhost:3000/auth/dentista/login", {
+            const response = await api.post<{accessToken: string; user: { id: number, nome: string, email: string };}>("/auth/dentista/login", {
                     email,
                     password,
                 },
@@ -37,7 +37,7 @@ export default function Login() {
     <main className="login-page">
         <section className="login-card">
         <header className="login-heading">
-            <span className="login-brand">Odobot</span>
+            <img className="login-logo" src="/odobot-logo.svg" alt="Odobot" />
             <h1>Bem-vindo</h1>
             <p>Entre para continuar</p>
         </header>

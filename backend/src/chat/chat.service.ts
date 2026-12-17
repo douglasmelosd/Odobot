@@ -3,6 +3,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Chat } from './entities/chat.entity';
 import { IsNull, Repository } from 'typeorm';
@@ -17,6 +18,7 @@ export class ChatService {
     @InjectRepository(Chat) private readonly chatRepository: Repository<Chat>,
     @InjectRepository(Assistente) private readonly assistenteRepository: Repository<Assistente>,
     private readonly httpService: HttpService,
+    private readonly configService: ConfigService,
   ) {}
 
   async getOrCreateDentistSession(dentistaId: number) {
@@ -90,8 +92,12 @@ export class ChatService {
     return this.sendToBot(threadId, message);
   }
   async sendToBot(threadId: string, message: string) {
+    const agentUrl = this.configService.get<string>(
+      'AI_AGENT_URL',
+      'http://127.0.0.1:8000',
+    );
     const response = await firstValueFrom(
-      this.httpService.post('http://127.0.0.1:8000/chat', {
+      this.httpService.post(`${agentUrl.replace(/\/+$/, '')}/chat`, {
         session_id: threadId,
         message,
       })

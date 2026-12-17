@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "Odobot",
+    "slug": "odobot-mobile",
+    "version": "1.0.1",
+    "orientation": "portrait",
+    "icon": "./assets/odobot-icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.odobot.mobile",
+      "versionCode": 2,
+      "adaptiveIcon": {
+        "backgroundColor": "#78B9C2",
+        "foregroundImage": "./assets/odobot-adaptive-foreground.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/odobot-icon.png"
+    },
+    "plugins": [
+      "expo-secure-store"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "e42b54e1-cbad-4d77-b27e-34641a25c702"
+      }
+    },
+    "owner": "douglas_melo"
+  }
+}

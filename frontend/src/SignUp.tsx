@@ -1,7 +1,9 @@
 // import { useState } from 'react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import axios from 'axios';
+import api from './api';
+
+type DentistSex = 'M' | 'F' | 'NAO_INFORMADO';
 
 // export type IUser {
 //     nome: string;
@@ -12,6 +14,7 @@ import axios from 'axios';
 export default function SignUp() {
 
     const [name, setName] = useState<string>("");
+    const [sex, setSex] = useState<DentistSex | ''>("");
     const [cro, setCro] = useState<string>("");
     const [email, setEmail] = useState<string>("");
     const [phone, setPhone] = useState('');
@@ -26,8 +29,9 @@ export default function SignUp() {
         setSuccess("");
 
         try {
-            await axios.post(`http://localhost:3000/dentistas`, {
+            await api.post(`/dentistas`, {
                 nome: name,
+                sexo: sex,
                 cro: cro,
                 email: email,
                 telefone: phone,
@@ -36,6 +40,7 @@ export default function SignUp() {
 
             setSuccess("Cadastro realizado.");
             setName("");
+            setSex("");
             setCro("");
             setEmail("");
             setPhone("");
@@ -50,7 +55,7 @@ export default function SignUp() {
     <main className="login-page">
         <section className="login-card">
             <header className="login-heading">
-                <span className="login-brand">Odobot</span>
+                <img className="login-logo" src="/odobot-logo.svg" alt="Odobot" />
                 <h1>Cadastro de dentista</h1>
                 <p>Preencha seus dados para continuar</p>
             </header>
@@ -59,6 +64,26 @@ export default function SignUp() {
                 <label className="login-field">
                     <span>Nome</span>
                     <input name="nome" value={name} onChange={(e) => setName(e.target.value)} type="text" required />
+                </label>
+
+                <label className="login-field">
+                    <span>Sexo</span>
+                    <select
+                        name="sexo"
+                        value={sex}
+                        onChange={(event) => {
+                            const value = event.currentTarget.value;
+                            if (value === 'M' || value === 'F' || value === 'NAO_INFORMADO') {
+                                setSex(value);
+                            }
+                        }}
+                        required
+                    >
+                        <option value="" disabled>Selecione</option>
+                        <option value="M">Masculino</option>
+                        <option value="F">Feminino</option>
+                        <option value="NAO_INFORMADO">Prefiro não informar</option>
+                    </select>
                 </label>
 
                 <label className="login-field">

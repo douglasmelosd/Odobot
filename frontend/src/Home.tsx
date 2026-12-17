@@ -95,7 +95,7 @@ export default function Home() {
     <div className="app-shell">
       <aside className="sidebar">
         <div className="brand">
-          <span className="brand-mark">O</span>
+          <img className="brand-mark" src="/odobot-mark.svg" alt="" />
           Odobot
         </div>
 

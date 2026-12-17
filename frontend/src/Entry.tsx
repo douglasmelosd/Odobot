@@ -4,7 +4,8 @@ export default function Entry() {
   return (
     <main className="entry-page">
       <section className="entry-card">
-        <h1>Bem-vindo ao Odobot</h1>
+        <img className="entry-logo" src="/odobot-logo.svg" alt="Odobot" />
+        <h1>Bem-vindo</h1>
         <p>Como você quer continuar?</p>
 
         <nav className="entry-options" aria-label="Escolha seu perfil">

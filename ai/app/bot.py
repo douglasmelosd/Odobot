@@ -132,6 +132,23 @@ class MySQLCheckpointSaver(BaseCheckpointSaver):
         finally:
             if connection is not None:
                 connection.close()
+                
+    def delete_thread(self, thread_id: str):
+        connection = None
+        try:
+            connection = get_db_connection()
+            with connection.cursor() as cursor:
+                cursor.execute("""DELETE FROM checkpoints WHERE thread_id = %s""", (thread_id))
+                
+                cursor.execute("""DELETE FROM checkpoint_writes WHERE thread_id=%s""", (thread_id))
+                
+                connection.commit()
+        except:
+            if connection is not None:
+                connection.rollback()
+        finally:
+            if connection is not None:
+                connection.close()
 
     llm = ChatOllama(model="llama3.2", temperature=0)
     

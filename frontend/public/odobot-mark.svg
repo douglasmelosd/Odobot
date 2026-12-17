@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Símbolo Odobot</title>
+  <rect x="4" y="4" width="120" height="120" rx="34" fill="#78b9c2"/>
+  <rect x="20" y="22" width="82" height="88" rx="15" fill="#f6faf8" stroke="#263638" stroke-width="4"/>
+  <path d="M20 37a15 15 0 0 1 15-15h52a15 15 0 0 1 15 15v10H20z" fill="#a9d8b5"/>
+  <path d="M41 14v17M81 14v17" fill="none" stroke="#263638" stroke-linecap="round" stroke-width="6"/>
+  <path d="M48 54c-8-3-14 3-13 11 1 7 5 12 7 20 2 7 4 11 7 11 4 0 4-10 8-13 2-2 4-2 6 0 4 3 4 13 8 13 3 0 5-4 7-11 2-8 6-13 7-20 1-8-5-14-13-11-4 1-7 4-12 4s-8-3-12-4z" fill="#f5dfa0" stroke="#263638" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M84 70h23a11 11 0 0 1 11 11v9a11 11 0 0 1-11 11h-8l-9 8v-8h-6a11 11 0 0 1-11-11v-9a11 11 0 0 1 11-11z" fill="#f5dfa0" stroke="#263638" stroke-linejoin="round" stroke-width="3"/>
+  <circle cx="87" cy="85.5" r="2.2" fill="#263638"/>
+  <circle cx="98" cy="85.5" r="2.2" fill="#263638"/>
+  <circle cx="109" cy="85.5" r="2.2" fill="#263638"/>
+</svg>

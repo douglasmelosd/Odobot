@@ -1,5 +1,6 @@
 import { ConflictException, NotFoundException } from '@nestjs/common';
 import { HttpService } from '@nestjs/axios';
+import { ConfigService } from '@nestjs/config';
 import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { of } from 'rxjs';
@@ -24,6 +25,9 @@ describe('ChatService', () => {
   const httpService = {
     post: jest.fn(),
   };
+  const configService = {
+    get: jest.fn((_key: string, defaultValue: string) => defaultValue),
+  };
 
   beforeEach(async () => {
     jest.clearAllMocks();
@@ -34,6 +38,7 @@ describe('ChatService', () => {
         { provide: getRepositoryToken(Chat), useValue: chatRepository },
         { provide: getRepositoryToken(Assistente), useValue: assistantRepository },
         { provide: HttpService, useValue: httpService },
+        { provide: ConfigService, useValue: configService },
       ],
     }).compile();
 
@@ -136,6 +141,35 @@ describe('ChatService', () => {
     ).resolves.toEqual({ message: 'Resposta do Odobot.' });
     expect(httpService.post).toHaveBeenCalledWith(
       'http://127.0.0.1:8000/chat',
+      { session_id: 'dentist-session', message: 'Olá' },
+    );
+  });
+
+  it('uses the configured agent URL when forwarding a message', async () => {
+    configService.get.mockReturnValue('https://agent.example.test/');
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        ChatService,
+        { provide: getRepositoryToken(Chat), useValue: chatRepository },
+        { provide: getRepositoryToken(Assistente), useValue: assistantRepository },
+        { provide: HttpService, useValue: httpService },
+        { provide: ConfigService, useValue: configService },
+      ],
+    }).compile();
+    service = module.get<ChatService>(ChatService);
+    chatRepository.findOneBy.mockResolvedValue({
+      threadId: 'dentist-session',
+      dentistaId: 7,
+      status: 'ATIVA',
+    });
+    httpService.post.mockReturnValue(
+      of({ data: { message: 'Resposta do Odobot.' } }),
+    );
+
+    await service.sendMessageForDentist(7, 'dentist-session', 'Olá');
+
+    expect(httpService.post).toHaveBeenCalledWith(
+      'https://agent.example.test/chat',
       { session_id: 'dentist-session', message: 'Olá' },
     );
   });

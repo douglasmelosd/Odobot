@@ -20,10 +20,11 @@
   text-align: center;
 }
 
-.login-brand {
-  color: var(--color-primary);
-  font-size: 15px;
-  font-weight: 700;
+.login-logo {
+  display: block;
+  width: min(100%, 260px);
+  height: auto;
+  margin: 0 auto;
 }
 
 .login-heading h1 {
@@ -50,16 +51,20 @@
   font-weight: 600;
 }
 
-.login-field input {
+.login-field input,
+.login-field select {
   width: 100%;
   min-width: 0;
   padding: 12px 14px;
   border: 1px solid #d8e5e0;
   border-radius: 10px;
   outline: none;
+  background: var(--color-surface);
+  color: var(--color-text);
 }
 
-.login-field input:focus {
+.login-field input:focus,
+.login-field select:focus {
   border-color: var(--color-primary);
   box-shadow: 0 0 0 3px #78b9c233;
 }
@@ -131,12 +136,9 @@
 .chat-avatar {
   width: 44px;
   height: 44px;
-  display: grid;
-  place-items: center;
+  display: block;
   border-radius: 14px;
-  background: var(--color-yellow);
-  color: var(--color-text);
-  font-weight: 800;
+  object-fit: cover;
 }
 
 .chat-header h1 {
@@ -336,9 +338,16 @@
 }
 
 .entry-card h1 {
-  margin-bottom: 10px;
+  margin: 0 0 10px;
   color: var(--color-text);
   font-size: 28px;
+}
+
+.entry-logo {
+  display: block;
+  width: min(100%, 320px);
+  height: auto;
+  margin: 0 auto 18px;
 }
 
 .entry-card > p {
@@ -405,12 +414,9 @@
 .brand-mark {
   width: 36px;
   height: 36px;
-  display: grid;
-  place-items: center;
+  display: block;
   border-radius: 12px;
-  background: var(--color-primary);
-  color: var(--color-text);
-  font-size: 17px;
+  object-fit: cover;
 }
 
 .nav {

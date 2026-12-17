@@ -361,7 +361,6 @@ class MySQLCheckpointerSaver(BaseCheckpointSaver):
             raise
 
         finally:
-
             connection.close()
 
     def get_tuple(self, config):

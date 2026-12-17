@@ -1,0 +1,21 @@
+export const theme = {
+  colors: {
+    primary: '#78B9C2',
+    green: '#A9D8B5',
+    yellow: '#F5DFA0',
+    background: '#F6FAF8',
+    surface: '#FFFFFF',
+    text: '#263638',
+    muted: '#71817E',
+    border: '#E3EEEA',
+    inputBorder: '#D8E5E0',
+    sidebar: '#E6F2EE',
+    sidebarBorder: '#DCEBE5',
+    softGreen: '#D7EBE1',
+    chatSurface: '#EAF4EF',
+    messagesBackground: '#F8FBF9',
+    danger: '#A33D3D',
+    dangerSurface: '#FFF0EF',
+    successSurface: '#E8F7EF',
+  },
+} as const;

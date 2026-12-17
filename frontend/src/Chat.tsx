@@ -71,7 +71,7 @@ export default function Chat() {
     <main className="chat-page">
       <section className="chat-card">
         <header className="chat-header">
-          <div className="chat-avatar">O</div>
+          <img className="chat-avatar" src="/odobot-mark.svg" alt="" />
           <div>
             <h1>Odobot</h1>
             <p>Assistente do seu consultório</p>
